@@ -14,13 +14,18 @@ LINE = (
 )
 
 
-def main() -> None:
-    if not 1 <= len(LINE) <= 160:
-        raise ValueError(f"line must be 1-160 characters, got {len(LINE)}")
-    if not LINE.strip():
+def validate(line: str) -> None:
+    """Enforce the gate: UTF-8 text of 1 to 160 characters, one line."""
+    if not 1 <= len(line) <= 160:
+        raise ValueError(f"line must be 1-160 characters, got {len(line)}")
+    if not line.strip():
         raise ValueError("line must not be only white space")
-    if "\n" in LINE or "\r" in LINE:
+    if "\n" in line or "\r" in line:
         raise ValueError("line must be a single line")
+
+
+def main() -> None:
+    validate(LINE)
 
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
